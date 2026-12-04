@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورقة عمل تفاعلية: الطاقة النظيفة - المعلم ماجد سيف</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- html2pdf Library for downloading PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --secondary: #16a34a;
+            --danger: #dc2626;
+            --gold: #d4af37;
+            --bg: #f0fdfa;
+            --text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text);
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 880px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            padding: 30px;
+            position: relative;
+            border: 3px solid #14b8a6;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #99f6e4;
+            padding-bottom: 15px;
+        }
+
+        .school-name {
+            color: #0f766e;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: #115e59;
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .teacher-badge {
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #5eead4;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 13px 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(15, 118, 110, 0.2);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(15, 118, 110, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        /* Quiz & Review Styles */
+        .q-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .q-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-label:hover {
+            background: #f0fdfa;
+            border-color: var(--primary);
+        }
+
+        /* Review Colors */
+        .review-correct {
+            background-color: #dcfce7 !important;
+            border: 2px solid #16a34a !important;
+            color: #14532d !important;
+            font-weight: bold;
+        }
+
+        .review-wrong {
+            background-color: #fee2e2 !important;
+            border: 2px solid #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: bold;
+        }
+
+        /* Results & Dashboard */
+        .result-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .score-display {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #ccfbf1;
+            color: #115e59;
+        }
+
+        /* Certificate Styling */
+        .cert-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+
+        #certificate {
+            width: 780px;
+            height: 540px;
+            background: #fff;
+            padding: 25px;
+            border: 10px double var(--gold);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            position: relative;
+            box-sizing: border-box;
+            background-image: radial-gradient(circle at 50% 50%, #fffdf2 0%, #ffffff 100%);
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .cert-inner {
+            border: 2px solid var(--gold);
+            height: 100%;
+            padding: 25px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .cert-header-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-top: 5px;
+        }
+
+        .student-name-cert {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: #0f766e;
+            border-bottom: 2px dashed var(--gold);
+            display: inline-block;
+            padding: 0 30px 5px 30px;
+            margin: 10px 0;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 15px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+
+        /* Modal for Password Entry */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border: 2px solid #14b8a6;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate, #certificate * {
+                visibility: visible;
+            }
+            #certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="school-name"><i class="fa-solid fa-school"></i> مدرسة برقة الثانوية للبنين</div>
+        <h1><i class="fa-solid fa-solar-panel"></i> ورقة عمل تقييمية: الوحدة الأولى - الطاقة النظيفة (الصف التاسع)</h1>
+        <div class="teacher-badge"><i class="fa-solid fa-chalkboard-user"></i> إعداد المعلم: ماجد سيف</div>
+    </header>
+
+    <!-- 1. START VIEW -->
+    <div id="startView" class="view active">
+        <div class="form-group">
+            <label for="studentName"><i class="fa-solid fa-user-graduate"></i> أدخل اسم الطالب الرباعي كاملاً للبدء:</label>
+            <input type="text" id="studentName" placeholder="مثال: محمد أحمد محمود سيف">
+            <div id="nameAlert" class="error-msg">
+                <i class="fa-solid fa-triangle-exclamation"></i> تنبيه: لا يمكن الدخول دون كتابة الاسم الرباعي كاملاً (4 أسماء على الأقل)!
+            </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn" onclick="validateAndStart()"><i class="fa-solid fa-play"></i> ابدأ حل ورقة العمل</button>
+            <button class="btn btn-secondary" onclick="openPasswordModal()"><i class="fa-solid fa-lock"></i> كشف الدرجات (خاص بالمعلم)</button>
+        </div>
+    </div>
+
+    <!-- 2. QUIZ VIEW -->
+    <div id="quizView" class="view">
+        <div style="background: #f0fdfa; padding: 10px 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #99f6e4; font-weight: bold; color: #115e59;">
+            <i class="fa-solid fa-user"></i> الطالب: <span id="activeStudentName"></span> | عدد الأسئلة: 20 (العلامة من 20)
+        </div>
+        <form id="quizForm">
+            <div id="questionsContainer"></div>
+            <button type="button" class="btn btn-success" style="width: 100%; justify-content: center; font-size: 1.2rem; padding: 15px;" onclick="submitQuiz()">
+                <i class="fa-solid fa-paper-plane"></i> تسليم ورقة العمل وعرض النتيجة
+            </button>
+        </form>
+    </div>
+
+    <!-- 3. RESULT VIEW -->
+    <div id="resultView" class="view">
+        <div class="result-box">
+            <h2>نتيجة الطالب: <span id="resStudentName" style="color: var(--primary);"></span></h2>
+            <div class="score-display"><span id="userScore">0</span> / 20</div>
+            <p id="feedbackText" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 25px;"></p>
+            
+            <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <button class="btn btn-info" onclick="showReview()"><i class="fa-solid fa-magnifying-glass-check"></i> مراجعة الإجابات الصحيحة والخاطئة</button>
+                <button id="certBtn" class="btn btn-success" style="display: none;" onclick="showCertificate()"><i class="fa-solid fa-award"></i> عرض وتنزيل شهادة التقدير</button>
+                <button class="btn btn-secondary" onclick="resetToStart()"><i class="fa-solid fa-house"></i> الرئيسية</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. REVIEW VIEW -->
+    <div id="reviewView" class="view">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+            <h2><i class="fa-solid fa-list-check"></i> مراجعة الإجابات</h2>
+            <button class="btn btn-secondary" onclick="showView('resultView')"><i class="fa-solid fa-arrow-right"></i> العودة للنتيجة</button>
+        </div>
+        <div id="reviewContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-secondary" onclick="showView('resultView')"><i class="fa-solid fa-arrow-right"></i> العودة لشاشة النتيجة</button>
+        </div>
+    </div>
+
+    <!-- 5. DASHBOARD VIEW (TEACHER) -->
+    <div id="dashboardView" class="view">
+        <h2><i class="fa-solid fa-clipboard-list"></i> كشف علامات طلاب الصف التاسع (لوحة المعلم)</h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم الطالب الرباعي</th>
+                        <th>العلامة (من 20)</th>
+                        <th>التقييم</th>
+                        <th>التاريخ والوقت</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody"></tbody>
+            </table>
+        </div>
+        <br>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="resetToStart()"><i class="fa-solid fa-arrow-right"></i> خروج من لوحة المعلم</button>
+            <button class="btn btn-danger" onclick="clearRecords()"><i class="fa-solid fa-trash-can"></i> مسح جميع السجلات</button>
+        </div>
+    </div>
+
+    <!-- 6. CERTIFICATE VIEW -->
+    <div id="certView" class="view">
+        <div class="cert-wrapper">
+            <div id="certificate">
+                <div class="cert-inner">
+                    <div>
+                        <div style="color: #0f766e; font-weight: 800; font-size: 1rem;">مدرسة برقة الثانوية للبنين - مبحث التكنولوجيا</div>
+                        <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold); margin-top: 5px;"></i>
+                        <h2 class="cert-header-title">شهادة تقدير وتفوّق</h2>
+                    </div>
+
+                    <div>
+                        <p style="font-size: 1.1rem; color: #475569;">يسرّ معلم المادة أن يتقدم بأسمى آيات الشكر والتقدير للطالب المبدع:</p>
+                        <div class="student-name-cert" id="certStudentName">اسم الطالب الرباعي</div>
+                    </div>
+
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #334155;">
+                        وذلك تقديراً <b>لحضوره المميز وتفاعله البناء</b> واجتيازه بنجاح ورقة العمل التقييمية في وحدة 
+                        <b>"الطاقة النظيفة وتطبيقاتها"</b> وحصوله على علامة 
+                        <b id="certScoreText" style="color: #16a34a; font-size: 1.25rem;"></b> من 20.
+                        <br>مع تمنياتنا لك بدوام التفوق والنجاح.
+                    </p>
+
+                    <div class="cert-footer">
+                        <div style="text-align: right;">
+                            <p style="font-size: 0.9rem; color: #64748b;">تاريخ الإصدار:</p>
+                            <p id="certDate" style="font-weight: bold; color: #1e293b;"></p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="border: 2px dashed var(--gold); border-radius: 50%; width: 65px; height: 65px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.75rem; font-weight: bold; transform: rotate(-12deg);">
+                                معتمد<br>بنجاح
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <p style="font-size: 0.9rem; color: #64748b;">معلم المادة:</p>
+                            <p style="font-weight: bold; font-size: 1.2rem; color: #0f766e;">أ. ماجد سيف ✍️</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div style="text-align: center; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-success" onclick="downloadPDF()"><i class="fa-solid fa-file-pdf"></i> تنزيل الشهادة (PDF)</button>
+            <button class="btn btn-info" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة الشهادة</button>
+            <button class="btn btn-secondary" onclick="showView('resultView')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal Dialog for Password Entry -->
+<div id="passwordModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="color: #115e59; margin-bottom: 8px;"><i class="fa-solid fa-shield-halved"></i> دخول المعلم</h3>
+        <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 15px;">أدخل الرقم السري للمعلم لعرض كشف العلامات:</p>
+        <input type="password" id="teacherPassInput" inputmode="numeric" placeholder="•••••••••" onkeypress="handleEnterPass(event)">
+        <div id="passError" class="error-msg" style="margin-bottom: 10px;">الرقم السري غير صحيح! حاول مرة أخرى.</div>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+            <button class="btn" onclick="verifyPassword()"><i class="fa-solid fa-unlock"></i> دخول</button>
+            <button class="btn btn-secondary" onclick="closePasswordModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Encoded numeric password (Base64 representation of "852170588" so it's not visible in plain text)
+    const _0x9a4b = "ODUyMTcwNTg4";
+
+    // 20 Multiple Choice Questions derived from the Clean Energy Unit 1 PDF
+    const questions = [
+        {
+            q: "جميع ما يلي أمثلة على الطاقة النظيفة ما عدا:",
+            options: ["الطاقة الشمسية", "النفط", "الطاقة المائية", "طاقة الرياح"],
+            ans: 1
+        },
+        {
+            q: "تم حفر أول بئر للنفط في القرن الرابع الميلادي في:",
+            options: ["الصين", "الهند", "اليابان", "الولايات المتحدة الأمريكية"],
+            ans: 0
+        },
+        {
+            q: "يستخدم جهاز المقياس المتعدد الرقمي (DMM) في قياس:",
+            options: ["شدة التيار فقط", "فرق الجهد فقط", "المقاومة فقط", "جميع ما سبق صحيح"],
+            ans: 3
+        },
+        {
+            q: "جهاز يحول الطاقة الحركية للرياح إلى طاقة كهربائية ويعمل بشكل معاكس للمروحة:",
+            options: ["المروحة", "العنفة الهوائية", "دوارة الرياح", "الجرس الكهربائي"],
+            ans: 1
+        },
+        {
+            q: "تكون شدة التيار الناتج عن استخدام الخلايا الشمسية أعلى ما يمكن عندما:",
+            options: ["تكون الشمس عمودية على الخلايا", "تكون الشمس بزاوية مائلة على الخلايا", "يكون جزء من الخلايا مغطى", "يكون الجو غائماً"],
+            ans: 0
+        },
+        {
+            q: "أفضل مكان يُستخدم فيه نظام الخلايا الشمسية في فلسطين هو:",
+            options: ["القدس", "حيفا", "صحراء النقب", "رام الله"],
+            ans: 2
+        },
+        {
+            q: "يُعتبر شكلاً من أشكال الطاقة المؤقتة القابلة للنفاذ:",
+            options: ["طاقة المد والجزر", "طاقة المياه", "الوقود الأحفوري", "طاقة الرياح"],
+            ans: 2
+        },
+        {
+            q: "أول شكل للطاقة عرفه الإنسان واستخدمه منذ القدم هو الطاقة:",
+            options: ["الشمسية", "الرياح", "المائية", "النووية"],
+            ans: 0
+        },
+        {
+            q: "الخلية الشمسية تقوم بتحويل الطاقة:",
+            options: ["الضوئية إلى كهربائية", "الكهربائية إلى حرارية", "الكهربائية إلى ضوئية", "المغناطيسية إلى كهربائية"],
+            ans: 0
+        },
+        {
+            q: "العلم الذي يهتم بدراسة معالجة المادة على المقياس الذري والجزيئي هو:",
+            options: ["تقنية النانو", "علم الفلك", "الميكانيكا التقليدية", "الجيولوجيا"],
+            ans: 0
+        },
+        {
+            q: "برنامج مجاني يُستخدم لتصميم الملصقات والمطويات على الحاسوب:",
+            options: ["Scribus", "Excel", "WordPad", "Movie Maker"],
+            ans: 0
+        },
+        {
+            q: "يفضل وضع الخلايا الشمسية في فلسطين في اتجاه مقابل لاتجاه:",
+            options: ["الشمال أو الغرب", "الشرق أو الجنوب", "الشمال الشرقي فقط", "الغرب فقط"],
+            ans: 1
+        },
+        {
+            q: "في العنفة الكهربائية يتم التحكم بالمروحة وتقليل سرعتها عند اشتداد الرياح من خلال:",
+            options: ["المولد", "المفتاح", "البطارية", "الفرامل"],
+            ans: 3
+        },
+        {
+            q: "من أكثر الدول استخداماً لطاقة الرياح وتولد أكثر من ثلث احتياجاتها من الكهرباء منها:",
+            options: ["الدانمارك", "فلسطين", "الأردن", "مصر"],
+            ans: 0
+        },
+        {
+            q: "أكثر دولة استخداماً للطاقة الشمسية في العالم وتخطط للوصول إلى 100% بحلول عام 2050:",
+            options: ["البرازيل", "ألمانيا", "مصر", "السودان"],
+            ans: 1
+        },
+        {
+            q: "العالم الفلسطيني الذي اشتهر بتطوير الخلايا الشمسية باستخدام تكنولوجيا النانو هو:",
+            options: ["سليم الحاج يحيى", "أحمد زويل", "منير نايفة", "مجدي يعقوب"],
+            ans: 2
+        },
+        {
+            q: "جهاز يُستخدم للحصول على مياه صالحة للشرب واستخلاص الملح من ماء البحر باستخدام الشمس:",
+            options: ["المقطر الشمسي", "الملتيميتر", "الحمام الشمسي", "برج التكرير"],
+            ans: 0
+        },
+        {
+            q: "يعتبر سد الممرات الثلاثة في الصين من أكبر محطات توليد الطاقة الكهربائية بواسطة:",
+            options: ["الشمس", "الرياح", "المولدات الحرارية", "المياه"],
+            ans: 3
+        },
+        {
+            q: "الطاقة الناتجة عن حرارة باطن الأرض وتُستخدم في آيسلندا بكثرة تُعرف بـ:",
+            options: ["الطاقة الجوفية", "الطاقة النووية", "الطاقة الكهرومغناطيسية", "الطاقة الكيميائية"],
+            ans: 0
+        },
+        {
+            q: "أداة قديمة تُستخدم في طحن الحبوب وضخ المياه ويعتمد مبدأ عملها على طاقة المياه:",
+            options: ["العنفة الهوائية", "الناعورة", "الفرامل", "المقطر الشمسي"],
+            ans: 1
+        }
+    ];
+
+    let currentStudent = "";
+    let currentScore = 0;
+    let userAnswers = [];
+
+    function showView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Validate 4-Word Full Name
+    function validateAndStart() {
+        const nameInput = document.getElementById('studentName').value.trim();
+        const alertBox = document.getElementById('nameAlert');
+        const words = nameInput.split(/\s+/).filter(w => w.length > 0);
+
+        if (words.length < 4) {
+            alertBox.style.display = 'block';
+            return;
+        }
+
+        alertBox.style.display = 'none';
+        currentStudent = nameInput;
+        document.getElementById('activeStudentName').innerText = currentStudent;
+        renderQuestions();
+        showView('quizView');
+    }
+
+    // Password Modal Controls
+    function openPasswordModal() {
+        document.getElementById('teacherPassInput').value = "";
+        document.getElementById('passError').style.display = 'none';
+        document.getElementById('passwordModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('teacherPassInput').focus(), 100);
+    }
+
+    function closePasswordModal() {
+        document.getElementById('passwordModal').style.display = 'none';
+    }
+
+    function handleEnterPass(e) {
+        if (e.key === 'Enter') {
+            verifyPassword();
+        }
+    }
+
+    function verifyPassword() {
+        // Strip non-numeric characters so only digits are checked
+        const cleanDigits = document.getElementById('teacherPassInput').value.replace(/\D/g, '');
+        const passError = document.getElementById('passError');
+
+        if (cleanDigits === atob(_0x9a4b)) {
+            passError.style.display = 'none';
+            closePasswordModal();
+            showDashboard();
+        } else {
+            passError.style.display = 'block';
+        }
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = "";
+        questions.forEach((qObj, index) => {
+            let qHtml = `
+                <div class="q-card">
+                    <div class="q-title">س${index + 1}: ${qObj.q}</div>
+                    <div class="options-group">
+            `;
+            qObj.options.forEach((opt, optIndex) => {
+                qHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        <span>${opt}</span>
+                    </label>
+                `;
+            });
+            qHtml += `</div></div>`;
+            container.innerHTML += qHtml;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        userAnswers = [];
+
+        for (let i = 0; i < questions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            const chosenVal = selected ? parseInt(selected.value) : -1;
+            userAnswers.push(chosenVal);
+
+            if (chosenVal === questions[i].ans) {
+                score += 1;
+            }
+        }
+
+        currentScore = score;
+        saveRecord(currentStudent, currentScore);
+
+        document.getElementById('resStudentName').innerText = currentStudent;
+        document.getElementById('userScore').innerText = currentScore;
+        
+        const feedback = document.getElementById('feedbackText');
+        const certBtn = document.getElementById('certBtn');
+
+        if (currentScore >= 10) {
+            feedback.innerText = "🎉 مبارك يا بطل! لقد أتممت ورقة العمل بنجاح وتفوق.";
+            feedback.style.color = "#16a34a";
+            certBtn.style.display = "inline-flex";
+        } else {
+            feedback.innerText = "حاول مراجعة الدرس وأعد المحاولة (علامة النجاح من 10 درجات).";
+            feedback.style.color = "#dc2626";
+            certBtn.style.display = "none";
+        }
+
+        showView('resultView');
+    }
+
+    // Show Review Screen with Green/Red highlights
+    function showReview() {
+        const container = document.getElementById('reviewContainer');
+        container.innerHTML = "";
+
+        questions.forEach((qObj, index) => {
+            const userChoice = userAnswers[index];
+            const isCorrect = (userChoice === qObj.ans);
+            const statusBadge = isCorrect 
+                ? `<span style="color:#16a34a; font-size:0.95rem;"><i class="fa-solid fa-circle-check"></i> إجابة صحيحة</span>`
+                : `<span style="color:#dc2626; font-size:0.95rem;"><i class="fa-solid fa-circle-xmark"></i> ${userChoice === -1 ? 'لم يتم الإجابة' : 'إجابة خاطئة'}</span>`;
+
+            let qHtml = `
+                <div class="q-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:5px;">
+                        <div class="q-title" style="margin:0;">س${index + 1}: ${qObj.q}</div>
+                        ${statusBadge}
+                    </div>
+                    <div class="options-group">
+            `;
+
+            qObj.options.forEach((opt, optIndex) => {
+                let extraClass = "";
+                let icon = "";
+
+                if (optIndex === qObj.ans) {
+                    extraClass = "review-correct";
+                    icon = `<i class="fa-solid fa-check"></i> `;
+                } else if (optIndex === userChoice && userChoice !== qObj.ans) {
+                    extraClass = "review-wrong";
+                    icon = `<i class="fa-solid fa-xmark"></i> `;
+                }
+
+                qHtml += `
+                    <div class="option-label ${extraClass}" style="cursor:default;">
+                        ${icon}<span>${opt}</span>
+                    </div>
+                `;
+            });
+
+            qHtml += `</div></div>`;
+            container.innerHTML += qHtml;
+        });
+
+        showView('reviewView');
+    }
+
+    function saveRecord(name, score) {
+        let records = JSON.parse(localStorage.getItem('clean_energy_worksheet_9th') || "[]");
+        const dateStr = new Date().toLocaleString('ar-EG');
+        records.push({
+            name: name,
+            score: score,
+            status: score >= 10 ? 'ناجح' : 'بحاجة لمتابعة',
+            date: dateStr
+        });
+        localStorage.setItem('clean_energy_worksheet_9th', JSON.stringify(records));
+    }
+
+    function showDashboard() {
+        let records = JSON.parse(localStorage.getItem('clean_energy_worksheet_9th') || "[]");
+        const tbody = document.getElementById('studentTableBody');
+        tbody.innerHTML = "";
+
+        if (records.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='5'>لا توجد علامات مسجلة في الكشف حتى الآن</td></tr>";
+        } else {
+            records.forEach((r, idx) => {
+                const statusColor = r.score >= 10 ? '#16a34a' : '#dc2626';
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-weight:bold;">${r.name}</td>
+                        <td><b style="font-size:1.1rem;">${r.score}</b></td>
+                        <td style="color:${statusColor}; font-weight:bold;">${r.status}</td>
+                        <td style="font-size:0.9rem;">${r.date}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        showView('dashboardView');
+    }
+
+    function clearRecords() {
+        if (confirm("هل أنت متأكد من مسح جميع علامات الطلبة من الكشف؟")) {
+            localStorage.removeItem('clean_energy_worksheet_9th');
+            showDashboard();
+        }
+    }
+
+    function showCertificate() {
+        document.getElementById('certStudentName').innerText = currentStudent;
+        document.getElementById('certScoreText').innerText = currentScore;
+        document.getElementById('certDate').innerText = new Date().toLocaleDateString('ar-EG');
+        showView('certView');
+    }
+
+    function downloadPDF() {
+        const element = document.getElementById('certificate');
+        const opt = {
+            margin:       0,
+            filename:     `شهادة_تقدير_${currentStudent}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'px', format: [780, 540], orientation: 'landscape' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+
+    function resetToStart() {
+        document.getElementById('studentName').value = "";
+        document.getElementById('nameAlert').style.display = "none";
+        showView('startView');
+    }
+</script>
+
+</body>
+</html>
